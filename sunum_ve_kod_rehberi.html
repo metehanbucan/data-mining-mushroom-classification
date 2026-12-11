@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLG452 Veri Madenciliği — 4 Hücrelik Sade Kod ve Sunum Rehberi</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --surface-alt: #f1f5f9;
+      --text: #0f172a; --text-muted: #475569; --border: #e2e8f0;
+      --primary: #1e40af; --primary-soft: #eff6ff; --primary-border: #bfdbfe;
+      --green: #047857; --green-soft: #ecfdf5; --green-border: #a7f3d0;
+      --code-bg: #0f172a; --code-text: #e2e8f0;
+      --radius: 12px; --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    .layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+    aside {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      background: var(--surface); border-right: 1px solid var(--border);
+      padding: 24px 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .brand { padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .brand-tag {
+      display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      color: var(--primary); background: var(--primary-soft); padding: 3px 8px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .brand h2 { margin: 0; font-size: 16px; }
+    .brand p { margin: 4px 0 0; font-size: 12.5px; color: var(--text-muted); }
+    nav { display: flex; flex-direction: column; gap: 4px; }
+    nav a { text-decoration: none; color: var(--text-muted); font-size: 13.5px; padding: 8px 10px; border-radius: 8px; display: block; }
+    nav a:hover { background: var(--surface-alt); color: var(--primary); }
+    .print-btn {
+      margin-top: auto; padding: 10px 14px; background: var(--primary); color: #fff;
+      border: none; border-radius: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+    }
+    .print-btn:hover { background: #1e3a8a; }
+    main { max-width: 900px; width: 100%; margin: 0 auto; padding: 34px 36px 80px; }
+    header.hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff; padding: 28px 32px; border-radius: 16px; margin-bottom: 26px;
+    }
+    header.hero h1 { margin: 0 0 8px; font-size: 24px; }
+    header.hero p { margin: 0; color: #dbeafe; font-size: 14.5px; }
+    section {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px 28px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    h2.sec-title { margin: 0 0 6px; font-size: 19px; display: flex; align-items: center; gap: 10px; }
+    .sec-badge {
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
+      font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px;
+    }
+    .sec-subtitle { margin: 0 0 14px; color: var(--text-muted); font-size: 14px; }
+    pre {
+      background: var(--code-bg); color: var(--code-text); padding: 14px 16px;
+      border-radius: 10px; overflow-x: auto; font-family: Consolas, monospace; font-size: 13px; line-height: 1.55;
+    }
+    code {
+      font-family: Consolas, monospace; font-size: 0.9em; background: var(--surface-alt);
+      padding: 2px 6px; border-radius: 5px; border: 1px solid var(--border);
+    }
+    pre code { background: transparent; color: inherit; padding: 0; border: none; }
+    ul { padding-left: 20px; margin: 10px 0; }
+    li { margin-bottom: 6px; }
+    .callout { border-radius: 10px; padding: 13px 16px; margin: 14px 0; font-size: 14px; }
+    .callout-title { font-weight: 700; margin-bottom: 4px; }
+    .callout.speech { background: var(--green-soft); border: 1px solid var(--green-border); border-left: 4px solid var(--green); }
+    .callout.speech .callout-title { color: var(--green); }
+    .callout.speech p { margin: 0; font-style: italic; color: #064e3b; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--border); }
+    th:first-child, td:first-child { text-align: left; }
+    th { background: var(--surface-alt); }
+    tr.highlight-row { background: #ecfdf5; font-weight: 600; }
+    tr.warn-row { background: #fef2f2; }
+    details.qa {
+      border: 1px solid var(--border); border-radius: 10px; padding: 13px 16px;
+      margin-bottom: 10px; background: var(--surface-alt);
+    }
+    details.qa[open] { background: #fff; border-color: var(--primary-border); }
+    details.qa summary { cursor: pointer; font-weight: 700; font-size: 14px; }
+    details.qa .answer { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 14px; }
+    @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } aside { position: static; height: auto; } main { padding: 18px; } }
+    @media print { aside { display: none; } .layout { display: block; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <span class="brand-tag">BLG452 Veri Madenciliği</span>
+        <h2>4 Hücrelik Sunum Rehberi</h2>
+        <p>Metehan Buçan • 231201046</p>
+      </div>
+      <nav>
+        <a href="#h1">1. Veri Okuma &amp; Bölme</a>
+        <a href="#h2">2. 4 Modelin Eğitimi</a>
+        <a href="#h3">3. Result Tablosu</a>
+        <a href="#h4">4. Confusion Matrix</a>
+        <a href="#qa">Hocadan Muhtemel Sorular</a>
+      </nav>
+      <button class="print-btn" onclick="window.print()">🖨️ PDF Olarak Kaydet</button>
+    </aside>
+
+    <main>
+      <header class="hero">
+        <h1>Mantar Sınıflandırma — 4 Hücrelik Sade Kod Rehberi</h1>
+        <p>Sadece proje yönergesinde istenen adımları içeren <code>metehan_bucan_dm_kod.ipynb</code> dosyasının kısa ve anlaşılır anlatımı.</p>
+      </header>
+
+      <section id="h1">
+        <h2 class="sec-title"><span class="sec-badge">Hücre 1</span> Veri Setini Okuma ve Tabakalı Örnekleme (%80 / %20)</h2>
+        <p class="sec-subtitle">Veriyi yükler, eğitim/test olarak tabakalı böler ve kategorik verileri 0/1 sayısal hale getirir.</p>
+        <pre><code>df = pd.read_csv("mushrooms.csv")
+X = df.drop("class", axis=1)
+y = (df["class"] == "p").astype(int)  # 1: Zehirli (p), 0: Yenilebilir (e)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)
+
+encoder = OneHotEncoder(handle_unknown="ignore")
+X_train = encoder.fit_transform(X_train)
+X_test = encoder.transform(X_test)</code></pre>
+        <ul>
+          <li><code>X</code>: 22 mantar özelliği. <code>y</code>: Hedef değişken (<code>1</code> = Zehirli, <code>0</code> = Yenilebilir).</li>
+          <li><code>test_size=0.20, stratify=y</code>: Veriyi sınıf oranlarını koruyarak <strong>%80 eğitim (6.499)</strong> ve <strong>%20 test (1.625)</strong> olarak böler.</li>
+          <li><code>OneHotEncoder</code>: Metin/harf şeklindeki kategorik özellikleri modellerin anlayacağı 0 ve 1'lere dönüştürür. Sadece <code>X_train</code> üzerinde <code>fit_transform</code> yapılarak veri sızıntısı önlenir.</li>
+        </ul>
+        <div class="callout speech">
+          <div class="callout-title">🎤 Sunumda Ne Söylemelisin?</div>
+          <p>"İlk hücrede 8.124 gözlem ve 22 özellikten oluşan Mushroom veri setini okuduk. Zehirli sınıfı 1, yenilebilir sınıfı 0 olarak kodladık. Veriyi tabakalı örnekleme ile %80 eğitim ve %20 test olarak böldükten sonra kategorik verileri One-Hot Encoding ile sayısallaştırdık."</p>
+        </div>
+      </section>
+
+      <section id="h2">
+        <h2 class="sec-title"><span class="sec-badge">Hücre 2</span> Dört Modelin Eğitilmesi ve Test Edilmesi</h2>
+        <p class="sec-subtitle">Yönergede istenen 4 algoritmayı eğitim setiyle eğitip test setinde tahmin üretir.</p>
+        <pre><code>models = {
+    "Karar Ağaçları": DecisionTreeClassifier(random_state=42),
+    "Rasgele Ormanlar": RandomForestClassifier(n_estimators=100, random_state=42),
+    "Naive Bayes": MultinomialNB(),
+    "K-en yakın komşu": KNeighborsClassifier(n_neighbors=5),
+}
+
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    ...</code></pre>
+        <ul>
+          <li><strong>Karar Ağaçları:</strong> Özelliklere göre dallanan karar kuralları oluşturur.</li>
+          <li><strong>Rasgele Ormanlar:</strong> 100 karar ağacının ortak oylamasıyla tahmin yapar.</li>
+          <li><strong>Naive Bayes (<code>MultinomialNB</code>):</strong> 0/1 ayrık veriler için olasılık tabanlı sınıflandırma yapar.</li>
+          <li><strong>K-en yakın komşu (<code>k=5</code>):</strong> En yakın 5 komşunun çoğunluk sınıfına göre karar verir.</li>
+        </ul>
+        <div class="callout speech">
+          <div class="callout-title">🎤 Sunumda Ne Söylemelisin?</div>
+          <p>"İkinci hücrede dört farklı algoritmamızı tanımlayıp bir döngü içinde eğitim setiyle eğittik, test seti üzerinde tahminler ürettik ve her model için doğruluk, F1, Precision, Recall ile karmaşıklık matrislerini hesapladık."</p>
+        </div>
+      </section>
+
+      <section id="h3">
+        <h2 class="sec-title"><span class="sec-badge">Hücre 3</span> Result Tablosu</h2>
+        <p class="sec-subtitle">4 modelin test setindeki başarı metriklerini özet tablo olarak gösterir.</p>
+        <pre><code>result_table = pd.DataFrame(results).round(4)
+result_table</code></pre>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Model</th><th>Accuracy</th><th>F1-score</th><th>Precision</th><th>Recall</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Karar Ağaçları</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr>
+              <tr class="highlight-row"><td>🏆 Rasgele Ormanlar</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr>
+              <tr class="warn-row"><td>Naive Bayes</td><td>0.9458</td><td>0.9410</td><td>0.9901</td><td>0.8966</td></tr>
+              <tr><td>K-en yakın komşu</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="h4">
+        <h2 class="sec-title"><span class="sec-badge">Hücre 4</span> Confusion Matrix (Karmaşıklık Matrisleri)</h2>
+        <p class="sec-subtitle">Her modelin doğru ve yanlış tahmin sayılarını 2×2 ısı haritasında gösterir.</p>
+        <pre><code>for ax, (name, cm) in zip(axes.flat, conf_matrices.items()):
+    sns.heatmap(cm, annot=True, fmt="d", cmap="Blues",
+                xticklabels=labels, yticklabels=labels, cbar=False, ax=ax)</code></pre>
+        <ul>
+          <li><strong>Karar Ağaçları, Rasgele Ormanlar ve KNN:</strong> 842 yenilebilir ve 783 zehirli mantarın tamamını doğru tahmin etti (<strong>0 hata</strong>).</li>
+          <li><strong>Naive Bayes:</strong> <strong>81 zehirli mantarı yenilebilir olarak yanlış sınıflandırdı (False Negative = 81)</strong> ve 7 yenilebilir mantara zehirli dedi (False Positive = 7).</li>
+        </ul>
+        <div class="callout speech">
+          <div class="callout-title">🎤 Kapanış Konuşması</div>
+          <p>"Sonuç olarak Karar Ağaçları, Rasgele Ormanlar ve KNN %100 başarıya ulaşırken, özelliklerin bağımsız olduğunu varsayan Naive Bayes %94.58 doğrulukta kaldı ve 81 zehirli mantarı kaçırdı. 100 ağacın oylamasıyla aşırı öğrenmeye daha dirençli olan Rasgele Ormanlar en güvenilir modelimizdir."</p>
+        </div>
+      </section>
+
+      <section id="qa">
+        <h2 class="sec-title">🎯 Hocadan Gelebilecek Muhtemel Sorular (Q&amp;A)</h2>
+        <details class="qa">
+          <summary>Soru 1: Neden OneHotEncoder kullandın?</summary>
+          <div class="answer">"Veri setimizdeki tüm özellikler harflerden oluşan sırasız (kategorik) verilerdir. Sayıya çevirirken 0, 1, 2 diye numaralandırmak yerine her kategori için 0/1 sütunu açarak özellikle KNN gibi mesafe temelli modellerde yapay büyüklük ilişkisi oluşmasını engelledik."</div>
+        </details>
+        <details class="qa">
+          <summary>Soru 2: Naive Bayes neden diğerlerinden düşük çıktı?</summary>
+          <div class="answer">"Naive Bayes tüm özelliklerin birbirinden bağımsız olduğunu varsayar. Oysa mantarlarda koku, spor izi rengi ve lamel özellikleri birlikte anlam kazanır. Ağaç tabanlı modeller ve KNN bu etkileşimleri yakalayabildiği için %100 başarıya ulaştı."</div>
+        </details>
+        <details class="qa">
+          <summary>Soru 3: Üç model de %100 aldı, hangisini seçersin?</summary>
+          <div class="answer">"Rasgele Ormanlar (Random Forest) modelini seçerim. 100 farklı karar ağacının oylamasıyla çalıştığı için tek bir karar ağacına göre aşırı öğrenmeye (overfitting) daha dirençli ve KNN'e göre tahmin aşamasında çok daha hızlıdır."</div>
+        </details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
